@@ -33,6 +33,7 @@ services:
       - NET_BIND_SERVICE
     environment:
       - TZ=Asia/Singapore
+      - CERT_DOMAIN=dot.example.com
     volumes:
       - ./volume/conf.d:/etc/dnsdist/conf.d
       - ./volume/certs:/certs:ro
