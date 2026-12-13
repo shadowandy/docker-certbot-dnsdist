@@ -1,3 +1,21 @@
+## Docker setup for DNS-over-TLS and DNS-over-HTTP with dnsdist, let's encrypt (certbot) and CloudFlare
+
+This setup make use of the vanilla docker images from **certbot** and **powerdns**:
+
+- `certbot/dns-cloudflare`
+- `powerdns/dnsdist-20:2.0.11`
+
+Instead of exposing 80/tcp for domain validation, this setup uses DNS-01 challenge. I am using cloudflare for the domain, hence the need for cloudflare api key to for the challenge verification.
+
+The following scripts are introduced to manage the cert request and renewals:
+
+Script | Purpose
+--|--
+`volume\entrypoint.sh` | Initiates or renews the certificate for DoT and DoH
+`volume\deploy-hook.sh` | Moves the certificate and sets the file permission for the dnsdist container to use
+`volume\conf.d\hotreload.conf` | LUA script to hot-reload dnsdist upon detecting certificate renewal
+
+
 ## Setup Instructions
 
 ### 1. Clone repo
