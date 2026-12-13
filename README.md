@@ -11,9 +11,9 @@ The following scripts are introduced to manage the cert request and renewals:
 
 Script | Purpose
 --|--
-`volume\entrypoint.sh` | Initiates or renews the certificate for DoT and DoH
-`volume\deploy-hook.sh` | Moves the certificate and sets the file permission for the dnsdist container to use
-`volume\conf.d\hotreload.conf` | LUA script to hot-reload dnsdist upon detecting certificate renewal
+`./volume/entrypoint.sh` | Initiates or renews the certificate for DoT and DoH
+`./volume/deploy-hook.sh` | Moves the certificate and sets the file permission for the dnsdist container to use
+`./volume/conf.d/hotreload.conf` | LUA script to hot-reload dnsdist upon detecting certificate renewal
 
 
 ## Setup Instructions
@@ -29,23 +29,23 @@ git clone https://www.github.com/shadowandy/docker-certbot-dnsdist.git
 
 File | Variables to edit
 --|--
-`compose.yml` | Under *certbot:*, update `CERT_DOMAIN` and `CERT_EMAIL`. <br> Under *dnsdist:*, update `CERT_DOMAIN` with the same value as above
-`volume/cloudflare.ini` | Update `dns_cloudflare_api_token` with your cloudflare api key that has permission to update domain records
+`./compose.yml` | Under *certbot:*, update `CERT_DOMAIN` and `CERT_EMAIL`. <br> Under *dnsdist:*, update `CERT_DOMAIN` with the same value as above
+`./volume/cloudflare.ini` | Update `dns_cloudflare_api_token` with your cloudflare api key that has permission to update domain records
 
 ### 3. Set correct file permissions
 
 ```
-chmod a+x entrypoint.sh deploy-hook.sh
-chown 400 cloudflare.ini
+chmod a+x ./volume/entrypoint.sh ./volume/deploy-hook.sh
+chown 400 ./volume/cloudflare.ini
 ```
 
 ### 4. Tweak dnsdist's DoH and DoT behavior
 
-Feel free to tweak the settings in the following files under `volume/conf.d/`
+Feel free to tweak the settings in the following files under `./volume/conf.d/`
 
 File | Purpose
 --|--
-`upstream.conf` | Upstream DNS servers to use
-`dot.conf` | DNS-over-TLS configuration
-`doh.conf` | DNS-over-HTTPS configuration
-`hotreload.conf` | LUA script to detect cert refreshes and reload dnsdist
+`./volume/conf.d/upstream.conf` | Upstream DNS servers to use
+`./volume/conf.d/dot.conf` | DNS-over-TLS configuration
+`./volume/conf.d/doh.conf` | DNS-over-HTTPS configuration
+`./volume/conf.d/hotreload.conf` | LUA script to detect cert refreshes and reload dnsdist
