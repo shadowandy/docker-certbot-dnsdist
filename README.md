@@ -9,14 +9,10 @@ git clone https://www.github.com/shadowandy/docker-certbot-dnsdist.git
 
 ### 2. Edit the files
 
-**compose.yml**
-
-Under `certbot`, update `CERT_DOMAIN` and `CERT_EMAIL`.
-Under `dnsdist`, update `CERT_DOMAIN` with the same value as the above
-
-**volume/cloudflare.ini**
-
-Update `dns_cloudflare_api_token` with your cloudflare api key that has permission to update domain records
+File | Variables to edit
+--|--
+`compose.yml` | Under *certbot:*, update `CERT_DOMAIN` and `CERT_EMAIL`. <br> Under *dnsdist:*, update `CERT_DOMAIN` with the same value as above
+`volume/cloudflare.ini` | Update `dns_cloudflare_api_token` with your cloudflare api key that has permission to update domain records
 
 ### 3. Set correct file permissions
 
