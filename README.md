@@ -3,7 +3,7 @@
 This setup make use of the vanilla docker images from **certbot** and **powerdns**:
 
 - `certbot/dns-cloudflare`
-- `powerdns/dnsdist-20:2.0.11`
+- `powerdns/dnsdist-20:2.0.12`
 
 Instead of exposing 80/tcp for domain validation, this setup uses DNS-01 challenge. I am using cloudflare for the domain, hence the need for cloudflare api key to for the challenge verification.
 
@@ -13,7 +13,7 @@ Script | Purpose
 --|--
 `./volume/entrypoint.sh` | Initiates or renews the certificate for DoT and DoH
 `./volume/deploy-hook.sh` | Moves the certificate and sets the file permission for the dnsdist container to use
-`./volume/conf.d/hotreload.conf` | LUA script to hot-reload dnsdist upon detecting certificate renewal
+`./volume/conf.d/10-hotreload.conf` | LUA script to hot-reload dnsdist upon detecting certificate renewal
 
 
 ## Setup Instructions
@@ -45,7 +45,9 @@ Feel free to tweak the settings in the following files under `./volume/conf.d/`
 
 File | Purpose
 --|--
-`./volume/conf.d/upstream.conf` | Upstream DNS servers to use
-`./volume/conf.d/dot.conf` | DNS-over-TLS configuration
-`./volume/conf.d/doh.conf` | DNS-over-HTTPS configuration
-`./volume/conf.d/hotreload.conf` | LUA script to detect cert refreshes and reload dnsdist
+`./volume/conf.d/00-base.conf` | Base configurations
+`./volume/conf.d/10-hotreload.conf` | LUA script to detect cert refreshes and reload dnsdist
+`./volume/conf.d/20-upstream.conf` | Upstream DNS servers to use
+`./volume/conf.d/30-dot.conf` | DNS-over-TLS configuration
+`./volume/conf.d/30-doh.conf` | DNS-over-HTTPS configuration
+
