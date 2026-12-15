@@ -24,7 +24,7 @@ services:
       start_period: 5m
 
   dnsdist:
-    image: powerdns/dnsdist-20:2.0.11
+    image: powerdns/dnsdist-20:2.0.12
     container_name: dnsdist_dot
     restart: unless-stopped
     network_mode: host
@@ -37,6 +37,12 @@ services:
     volumes:
       - ./volume/conf.d:/etc/dnsdist/conf.d
       - ./volume/certs:/certs:ro
+    healthcheck:
+      test: ["CMD", "dnsdist", "-e", "showServers()"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
     depends_on:
       certbot:
         condition: service_healthy
